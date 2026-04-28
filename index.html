@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiorella's Salón Spa & Nashly Studio</title>
+  <meta name="description" content="Landing page premium para salón de belleza y estudio de uñas con reservas por WhatsApp, servicios, galería, productos y tarjeta de fidelidad." />
+  <meta name="author" content="Fiorella's Salón Spa" />
+  <meta property="og:title" content="Fiorella's Salón Spa & Nashly Studio" />
+  <meta property="og:description" content="Belleza, spa capilar y uñas premium en una sola página." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --salon-1: #14b8a6;
+      --salon-2: #06b6d4;
+      --salon-3: #8b5cf6;
+      --salon-bg: #f0fdfa;
+      --salon-dark: #0f766e;
+      --nails-1: #ec4899;
+      --nails-2: #f472b6;
+      --nails-3: #c026d3;
+      --nails-bg: #fdf2f8;
+      --nails-dark: #9d174d;
+      --c1: var(--salon-1);
+      --c2: var(--salon-2);
+      --c3: var(--salon-3);
+      --bg: var(--salon-bg);
+      --dark: var(--salon-dark);
+      --text: #0f172a;
+      --muted: #64748b;
+      --white: #ffffff;
+      --grad: linear-gradient(135deg, var(--c1), var(--c2) 50%, var(--c3));
+      --shadow: 0 24px 70px rgba(15, 23, 42, .14);
+    }
+    body.mode-nails {
+      --c1: var(--nails-1);
+      --c2: var(--nails-2);
+      --c3: var(--nails-3);
+      --bg: var(--nails-bg);
+      --dark: var(--nails-dark);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background .5s ease;
+    }
+    a { color: inherit; }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      background: rgba(255,255,255,.76);
+      border-bottom: 1px solid rgba(255,255,255,.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; gap: 14px; padding: 13px 0; }
+    .brand { display:flex; align-items:center; gap: 11px; min-width: 0; }
+    .brand img { width:46px; height:46px; border-radius:15px; object-fit: cover; box-shadow: 0 10px 24px rgba(15,23,42,.18); background: var(--grad); }
+    .brand-name { font-size: 16px; font-weight: 800; line-height: 1.05; white-space: nowrap; overflow:hidden; text-overflow: ellipsis; max-width: 42vw; }
+    .brand-sub { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 3px; }
+    .toggle { display:flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(15,23,42,.07); flex-shrink: 0; }
+    .toggle button {
+      border: 0;
+      background: transparent;
+      border-radius: 999px;
+      padding: 8px 13px;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform .25s ease, background .25s ease, color .25s ease;
+    }
+    .toggle button.active { background: var(--grad); color: #fff; box-shadow: 0 8px 18px rgba(15,23,42,.16); }
+    .hero { position: relative; min-height: 96vh; display: flex; align-items: center; padding: 104px 0 64px; overflow: hidden; }
+    .hero-bg { position:absolute; inset:0; z-index: 0; }
+    .hero-bg img { width:100%; height:100%; object-fit: cover; transform: scale(1.02); animation: zoom 18s ease-in-out infinite alternate; }
+    .hero-bg:after { content:""; position:absolute; inset:0; background: linear-gradient(135deg, rgba(255,255,255,.93), rgba(255,255,255,.64) 52%, rgba(255,255,255,.9)); }
+    body.mode-nails .hero-bg:after { background: linear-gradient(135deg, rgba(253,242,248,.94), rgba(253,242,248,.62) 52%, rgba(255,255,255,.9)); }
+    .shape { position:absolute; border-radius: 999px; background: var(--grad); filter: blur(70px); opacity: .35; z-index: 1; pointer-events: none; animation: float 12s ease-in-out infinite; }
+    .shape.one { width: 360px; height: 360px; top: -110px; right: -100px; }
+    .shape.two { width: 280px; height: 280px; bottom: -90px; left: -90px; animation-delay: -4s; }
+    .hero-content { position: relative; z-index: 2; max-width: 720px; animation: fadeUp .85s ease both; }
+    .logo-big { width: 112px; height:112px; border-radius: 30px; object-fit: cover; background: var(--grad); box-shadow: 0 22px 54px rgba(15,23,42,.22); margin-bottom: 24px; }
+    h1 { margin: 0 0 18px; font-size: clamp(40px, 7vw, 82px); line-height: 1.02; font-weight: 800; letter-spacing: 0; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { margin: 0 0 30px; max-width: 620px; font-size: clamp(16px, 2vw, 20px); color: #1e293b; line-height: 1.65; }
+    .actions { display:flex; gap: 12px; flex-wrap: wrap; align-items:center; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap: 9px;
+      min-height: 50px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 25px;
+      background: var(--grad);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 16px 38px rgba(15,23,42,.18);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 20px 52px rgba(15,23,42,.24); }
+    .btn.ghost { color: var(--dark); background: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 12px 28px rgba(15,23,42,.08); }
+    section { position: relative; padding: 88px 0; }
+    .section-tight { padding-top: 0; }
+    .eyebrow { display:inline-block; margin-bottom: 13px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.68); border: 1px solid rgba(255,255,255,.86); color: var(--dark); font-size: 12px; letter-spacing: .09em; text-transform: uppercase; font-weight: 800; }
+    h2 { margin: 0 0 13px; font-size: clamp(28px, 4.5vw, 46px); line-height:1.08; font-weight: 800; letter-spacing: 0; }
+    h2 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin: 0 0 44px; max-width: 690px; color: var(--muted); line-height: 1.7; }
+    .grid { display:grid; gap: 22px; }
+    .grid.services { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .grid.products { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card { background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.86); border-radius: 26px; overflow: hidden; box-shadow: 0 12px 32px rgba(15,23,42,.07); backdrop-filter: blur(14px); transition: transform .35s ease, box-shadow .35s ease; }
+    .card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+    .card-img { width:100%; aspect-ratio: 4/3; object-fit: cover; display:block; transition: transform .65s ease; }
+    .card:hover .card-img { transform: scale(1.07); }
+    .card-body { padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 19px; }
+    .card p { margin: 0 0 15px; color: var(--muted); font-size: 14px; line-height: 1.58; }
+    .price { display:inline-block; padding: 7px 14px; border-radius:999px; background: var(--grad); color:#fff; font-weight:800; font-size: 14px; }
+    .gallery { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .gallery figure { margin:0; position: relative; overflow:hidden; border-radius: 22px; aspect-ratio: 1; box-shadow: 0 12px 30px rgba(15,23,42,.08); }
+    .gallery img { width:100%; height:100%; object-fit: cover; display:block; transition: transform .65s ease; }
+    .gallery figure:hover img { transform: scale(1.1); }
+    .loyalty { position:relative; overflow:hidden; border-radius: 36px; background: var(--grad); color:#fff; padding: 48px 38px; box-shadow: 0 30px 82px rgba(15,23,42,.2); }
+    .loyalty:before { content:""; position:absolute; width: 410px; height:410px; border-radius:999px; background: rgba(255,255,255,.15); right:-120px; top:-155px; }
+    .loyalty-inner { position: relative; z-index: 1; }
+    .loyalty .eyebrow { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.38); color:#fff; }
+    .loyalty h2 { color:#fff; }
+    .loyalty p { color: rgba(255,255,255,.9); margin-bottom: 24px; }
+    .search { display:flex; gap: 10px; flex-wrap: wrap; max-width: 520px; }
+    .search input { flex: 1 1 220px; min-width: 0; border: 0; border-radius:999px; padding: 15px 18px; font: inherit; outline: none; background: rgba(255,255,255,.96); box-shadow: 0 8px 20px rgba(15,23,42,.12); }
+    .search button { border:0; border-radius:999px; padding: 15px 24px; background:#0f172a; color:#fff; font-weight:800; cursor:pointer; transition: transform .2s ease; }
+    .search button:hover { transform: scale(1.04); }
+    .result { margin-top: 27px; background: rgba(255,255,255,.96); color: var(--text); border-radius: 25px; padding: 24px; display:grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items:center; animation: fadeUp .45s ease both; box-shadow: 0 18px 46px rgba(15,23,42,.16); }
+    .result h3 { margin: 0 0 3px; font-size: 23px; }
+    .dni { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    .visits { display:flex; justify-content:space-between; gap: 12px; color: var(--muted); font-size: 13px; }
+    .bar { height: 14px; border-radius: 999px; overflow: hidden; margin: 11px 0 12px; background: rgba(15,23,42,.08); }
+    .bar div { height:100%; background: var(--grad); border-radius: inherit; }
+    .msg { border-radius: 15px; background: rgba(15,23,42,.05); padding: 12px 15px; font-size: 14px; font-weight: 700; }
+    .loyal-img { width:100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 18px; border: 4px solid #fff; box-shadow: 0 16px 36px rgba(15,23,42,.22); }
+    .notfound { margin-top: 25px; background: rgba(255,255,255,.96); color: var(--text); text-align:center; border-radius: 22px; padding: 24px; animation: fadeUp .45s ease both; }
+    .notfound a { display:inline-flex; margin-top: 12px; padding: 12px 20px; border-radius: 999px; background:#25D366; color:#fff; text-decoration:none; font-weight:800; }
+    .searching { margin-top: 25px; background: rgba(255,255,255,.2); border-radius: 22px; padding: 20px 24px; text-align:center; font-weight: 700; animation: fadeUp .35s ease both; }
+    .product { padding: 20px; text-align:center; }
+    .product img { width:100%; aspect-ratio: 1; object-fit:cover; border-radius: 20px; margin-bottom: 13px; }
+    .product h3 { margin: 4px 0 14px; }
+    .map { border-radius: 24px; overflow:hidden; aspect-ratio: 16/9; background:#fff; border:1px solid rgba(255,255,255,.8); box-shadow: 0 18px 45px rgba(15,23,42,.11); }
+    .map iframe { width:100%; height:100%; border:0; display:block; }
+    .address { margin-top: 17px; display:flex; align-items:center; gap: 12px; border-radius: 19px; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.86); padding: 15px 18px; font-weight: 700; line-height: 1.45; }
+    .pin { width: 42px; height:42px; border-radius:999px; background: var(--grad); color:#fff; display:grid; place-items:center; flex: 0 0 auto; }
+    footer { padding: 38px 0; border-top: 1px solid rgba(15,23,42,.06); color: var(--muted); text-align:center; font-size: 13px; }
+    .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 62px; height:62px; border-radius:999px; background:#25D366; color:#fff; display:grid; place-items:center; box-shadow: 0 16px 40px rgba(37,211,102,.42); text-decoration:none; animation: pulse 2.2s infinite; transition: transform .25s ease; }
+    .wa-float:hover { transform: scale(1.08); }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(22px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes zoom { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+    @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(28px,-24px) scale(1.08); } }
+    @keyframes pulse { 0%,100% { box-shadow: 0 16px 40px rgba(37,211,102,.42), 0 0 0 0 rgba(37,211,102,.42); } 50% { box-shadow: 0 16px 40px rgba(37,211,102,.42), 0 0 0 18px rgba(37,211,102,0); } }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation: none !important; scroll-behavior: auto !important; transition: none !important; } }
+    @media (max-width: 760px) {
+      .nav-inner { gap: 9px; }
+      .brand img { width: 42px; height:42px; }
+      .brand-name { font-size: 14px; max-width: 38vw; }
+      .brand-sub { display:none; }
+      .toggle button { padding: 7px 9px; font-size: 12px; }
+      .hero { min-height: 92vh; padding-top: 94px; }
+      .logo-big { width: 92px; height:92px; border-radius: 24px; }
+      .actions .btn { width: 100%; }
+      section { padding: 62px 0; }
+      .section-tight { padding-top: 0; }
+      .loyalty { padding: 34px 20px; border-radius: 28px; }
+      .search button { width: 100%; }
+      .result { grid-template-columns: 1fr; padding: 20px; }
+      .map { aspect-ratio: 4/3; }
+      .wa-float { right: 16px; bottom: 16px; width: 58px; height:58px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="app"></main>
+  <script>
+    // ======================================================
+    // 👇 ÚNICA LÍNEA QUE DEBES CAMBIAR
+    // Pega aquí el link RAW de tu clientes.json en GitHub
+    // Ejemplo: https://raw.githubusercontent.com/TU_USUARIO/TU_REPO/main/clientes.json
+    // ======================================================
+    const CLIENTES_URL = "https://raw.githubusercontent.com/dania123456789123456-del/Fiorella/refs/heads/main/Clientes.json";
+
+    const CONFIG = {
+      salon: {
+        brand: "Fiorella's Salón Spa",
+        type: "Salón de belleza",
+        tagline: "Resalta tu belleza con expertos",
+        subtitle: "Cortes, color y tratamientos premium en un ambiente elegante, femenino y profesional.",
+        logo_url: "https://api.dicebear.com/7.x/initials/svg?seed=Fiorella&backgroundColor=14b8a6&textColor=ffffff&fontWeight=700",
+        hero_media_url: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1920&q=80",
+        whatsapp_number: "51987654321",
+        whatsapp_message: "Hola Fiorella's Salón Spa, quiero reservar una cita",
+        services: [
+          { title: "Corte", desc: "Cortes personalizados según tu estilo, tipo de cabello y forma de rostro.", price: "S/. 45", img: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80" },
+          { title: "Tinte", desc: "Coloración profesional con acabado luminoso y productos de alta calidad.", price: "S/. 120", img: "https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80" },
+          { title: "Botox Capilar", desc: "Hidratación profunda para un cabello más suave, brillante y manejable.", price: "S/. 180", img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" },
+          { title: "Tratamientos Capilares", desc: "Reparación, nutrición e hidratación para recuperar la salud del cabello.", price: "S/. 90", img: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80" }
+        ],
+        gallery: [
+          "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1633681926035-ec1ac984418a?auto=format&fit=crop&w=800&q=80"
+        ],
+        productos: [
+          { nombre: "Mascarilla Hidratante", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80" },
+          { nombre: "Shampoo Profesional", img: "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=600&q=80" },
+          { nombre: "Sérum Reparador", img: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=600&q=80" }
+        ]
+      },
+      nails: {
+        brand: "Nashly Studio",
+        type: "Manicura / uñas",
+        tagline: "Uñas perfectas, estilo único",
+        subtitle: "Manicure, pedicure spa, uñas acrílicas y diseños personalizados con una estética rosa premium.",
+        logo_url: "https://api.dicebear.com/7.x/initials/svg?seed=Nashly&backgroundColor=ec4899&textColor=ffffff&fontWeight=700",
+        hero_media_url: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1920&q=80",
+        whatsapp_number: "51912345678",
+        whatsapp_message: "Hola Nashly Studio, quiero reservar una cita de uñas",
+        services: [
+          { title: "Manicure", desc: "Cuidado completo de manos con esmaltado impecable y duradero.", price: "S/. 25", img: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" },
+          { title: "Pedicure", desc: "Spa de pies relajante con exfoliación, hidratación y acabado perfecto.", price: "S/. 35", img: "https://images.unsplash.com/photo-1519415943484-9fa1873496d4?auto=format&fit=crop&w=800&q=80" },
+          { title: "Uñas Acrílicas", desc: "Extensiones resistentes con forma, largo y acabado a tu gusto.", price: "S/. 80", img: "https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80" },
+          { title: "Diseños Personalizados", desc: "Nail art exclusivo para ocasiones especiales o tu estilo diario.", price: "S/. 60", img: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80" }
+        ],
+        gallery: [
+          "https://images.unsplash.com/photo-1604902396830-aca29e19b067?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1599948128020-9a44505b14c8?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1632344004142-d77c8a82d8bb?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1604654894886-1ae3b9e64811?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1612392062798-2e3b8b1cad91?auto=format&fit=crop&w=800&q=80"
+        ],
+        productos: [
+          { nombre: "Esmalte Gel Premium", img: "https://images.unsplash.com/photo-1631214524020-3c8167274cf6?auto=format&fit=crop&w=600&q=80" },
+          { nombre: "Aceite de Cutícula", img: "https://images.unsplash.com/photo-1619451683450-3a8df0d3d5f5?auto=format&fit=crop&w=600&q=80" },
+          { nombre: "Kit Nail Art", img: "https://images.unsplash.com/photo-1604902396830-aca29e19b067?auto=format&fit=crop&w=600&q=80" }
+        ]
+      },
+      direccion: "Av. Juan Pablo II 535 (Frente a la UNT), Urb. San Andrés, Trujillo",
+      mapa_embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3950.5!2d-79.0357!3d-8.1156!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOMKwMDYnNTYuMiJTIDc5wrAwMicwOC41Ilc!5e0!3m2!1ses!2spe!4v1700000000000"
+    };
+
+    let mode = "salon";
+    const app = document.getElementById("app");
+    const waLink = (number, message) => `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+
+    function render() {
+      const data = CONFIG[mode];
+      document.body.classList.toggle("mode-nails", mode === "nails");
+      document.title = `${data.brand} | ${data.tagline}`;
+      const wa = waLink(data.whatsapp_number, data.whatsapp_message);
+      const waContact = waLink(data.whatsapp_number, "Hola, no encontré mi tarjeta de fidelidad, ¿pueden ayudarme?");
+      app.innerHTML = `
+        <nav class="nav">
+          <div class="container nav-inner">
+            <div class="brand">
+              <img src="${data.logo_url}" alt="Logo de ${data.brand}">
+              <div><div class="brand-name">${data.brand}</div><div class="brand-sub">${data.type}</div></div>
+            </div>
+            <div class="toggle" role="tablist" aria-label="Cambiar sección">
+              <button type="button" data-mode="salon" class="${mode === "salon" ? "active" : ""}">💇 Salón</button>
+              <button type="button" data-mode="nails" class="${mode === "nails" ? "active" : ""}">💅 Uñas</button>
+            </div>
+          </div>
+        </nav>
+        <header class="hero">
+          <div class="hero-bg"><img src="${data.hero_media_url}" alt="${data.brand}"></div>
+          <div class="shape one"></div><div class="shape two"></div>
+          <div class="container hero-content">
+            <img class="logo-big" src="${data.logo_url}" alt="Logo principal de ${data.brand}">
+            <h1>${data.tagline}</h1>
+            <p>${data.subtitle} Bienvenida a <strong>${data.brand}</strong>.</p>
+            <div class="actions">
+              <a class="btn" href="${wa}" target="_blank" rel="noopener">✨ Reservar ahora</a>
+              <a class="btn ghost" href="#servicios">Ver servicios</a>
+            </div>
+          </div>
+        </header>
+        <section id="servicios">
+          <div class="container">
+            <span class="eyebrow">Nuestros servicios</span>
+            <h2>${mode === "salon" ? 'Belleza capilar <span>a tu medida</span>' : 'Uñas que <span>enamoran</span>'}</h2>
+            <p class="lead">Servicios premium con productos de la mejor calidad, atención personalizada y reserva directa por WhatsApp.</p>
+            <div class="grid services">
+              ${data.services.map(s => `<article class="card"><img class="card-img" src="${s.img}" alt="${s.title}" loading="lazy"><div class="card-body"><h3>${s.title}</h3><p>${s.desc}</p><span class="price">${s.price}</span></div></article>`).join("")}
+            </div>
+          </div>
+        </section>
+        <section id="galeria" class="section-tight">
+          <div class="container">
+            <span class="eyebrow">Galería</span>
+            <h2>Nuestros <span>trabajos</span></h2>
+            <p class="lead">Inspírate con algunos resultados del área seleccionada.</p>
+            <div class="gallery">${data.gallery.map((src, i) => `<figure><img src="${src}" alt="Trabajo ${i + 1} de ${data.brand}" loading="lazy"></figure>`).join("")}</div>
+          </div>
+        </section>
+        <section id="fidelidad">
+          <div class="container">
+            <div class="loyalty">
+              <div class="loyalty-inner">
+                <span class="eyebrow">Tarjeta de fidelidad</span>
+                <h2>Acumula visitas. Gana premios. 🎁</h2>
+                <p>Ingresa tu DNI para consultar tu tarjeta de fidelidad personalizada.</p>
+                <div class="search"><input id="dni" type="text" inputmode="numeric" placeholder="Ingresa tu DNI"><button id="buscar" type="button">Buscar</button></div>
+                <div id="resultado"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="productos" class="section-tight">
+          <div class="container">
+            <span class="eyebrow">Productos</span>
+            <h2>Recomendados <span>para ti</span></h2>
+            <p class="lead">Productos profesionales que usamos y recomendamos según el servicio elegido.</p>
+            <div class="grid products">${data.productos.map(p => `<article class="card product"><img src="${p.img}" alt="${p.nombre}" loading="lazy"><h3>${p.nombre}</h3><a class="btn" style="min-height:42px;padding:10px 18px;font-size:14px" href="${waLink(data.whatsapp_number, `Hola, quiero consultar por: ${p.nombre}`)}" target="_blank" rel="noopener">Consultar</a></article>`).join("")}</div>
+          </div>
+        </section>
+        <section id="ubicacion" class="section-tight">
+          <div class="container">
+            <span class="eyebrow">Visítanos</span>
+            <h2>Estamos <span>cerca de ti</span></h2>
+            <div class="map"><iframe src="${CONFIG.mapa_embed}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Mapa de ubicación"></iframe></div>
+            <div class="address"><div class="pin">📍</div><div>${CONFIG.direccion}</div></div>
+          </div>
+        </section>
+        <footer><div class="container">© ${new Date().getFullYear()} ${data.brand}. Todos los derechos reservados.</div></footer>
+        <a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="Reservar por WhatsApp">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l.6.955-1.003 3.66 3.78-.99zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.52-.075-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+        </a>`;
+
+      document.querySelectorAll(".toggle button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const nextMode = btn.getAttribute("data-mode");
+          if (nextMode && nextMode !== mode) {
+            mode = nextMode;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      });
+
+      const input  = document.getElementById("dni");
+      const button = document.getElementById("buscar");
+      const output = document.getElementById("resultado");
+      const waContactUrl = waContact;
+
+      async function searchLoyalty() {
+        const dni = (input.value || "").trim();
+        if (!dni) { output.innerHTML = ""; return; }
+
+        // Muestra estado de carga
+        output.innerHTML = `<div class="searching">🔍 Buscando tu tarjeta...</div>`;
+
+        try {
+          // Agrega ?t= para evitar caché del navegador
+          const res = await fetch(CLIENTES_URL + "?t=" + Date.now());
+          if (!res.ok) throw new Error("No se pudo cargar la lista de clientes.");
+          const clientes = await res.json();
+
+          const found = clientes.find(c => c.dni === dni);
+
+          if (!found) {
+            output.innerHTML = `<div class="notfound"><div style="font-size:34px">😢</div><strong>No encontramos tu tarjeta</strong><br><span style="color:var(--muted);font-size:14px">Verifica tu DNI o contáctanos para crearte una.</span><br><a href="${waContactUrl}" target="_blank" rel="noopener">💬 Contáctanos</a></div>`;
+            return;
+          }
+
+          const pct = Math.min(100, Math.round((found.visitas / found.meta) * 100));
+          const remaining = Math.max(0, found.meta - found.visitas);
+          const msg = remaining === 0
+            ? "🎉 ¡Felicidades! Has alcanzado tu premio."
+            : `Te faltan ${remaining} visita${remaining === 1 ? "" : "s"} para tu premio 🎁`;
+
+          output.innerHTML = `
+            <div class="result">
+              <div>
+                <h3>${found.nombre}</h3>
+                <div class="dni">DNI: ${found.dni}</div>
+                <div class="visits"><span>Progreso</span><span>${found.visitas} / ${found.meta} visitas</span></div>
+                <div class="bar"><div style="width:${pct}%"></div></div>
+                <div class="msg">${msg}</div>
+              </div>
+              <img class="loyal-img" src="${found.imagen_tarjeta}" alt="Tarjeta de fidelidad de ${found.nombre}">
+            </div>`;
+
+        } catch (err) {
+          output.innerHTML = `<div class="notfound"><div style="font-size:34px">⚠️</div><strong>Error al cargar los datos</strong><br><span style="color:var(--muted);font-size:14px">Intenta de nuevo en un momento.</span><br><a href="${waContactUrl}" target="_blank" rel="noopener">💬 Contáctanos</a></div>`;
+        }
+      }
+
+      button.addEventListener("click", searchLoyalty);
+      input.addEventListener("keydown", e => { if (e.key === "Enter") searchLoyalty(); });
+    }
+
+    render();
+  </script>
+</body>
+</html>
